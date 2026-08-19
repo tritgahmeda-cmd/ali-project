@@ -1,0 +1,3 @@
+import path from 'node:path';import { fileURLToPath } from 'node:url';import { BrowserWindow, app } from 'electron';
+const __dirname=path.dirname(fileURLToPath(import.meta.url));
+export function createMainWindow(){const win=new BrowserWindow({width:1220,height:780,minWidth:980,minHeight:640,title:'Aurora DL',backgroundColor:'#0b0f17',webPreferences:{preload:path.join(app.isPackaged?__dirname:process.cwd(),'dist/preload/index.js'),contextIsolation:true,nodeIntegration:false,sandbox:false}});if(process.env.VITE_DEV_SERVER_URL)win.loadURL(process.env.VITE_DEV_SERVER_URL);else win.loadFile(path.join(__dirname,'../renderer/index.html'));return win}

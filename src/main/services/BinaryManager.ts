@@ -1,0 +1,2 @@
+import path from 'node:path';import { app } from 'electron';import fs from 'node:fs';
+export class BinaryManager{private base(){return app.isPackaged?path.join(process.resourcesPath,'binaries'):path.join(process.cwd(),'resources','binaries')}resolve(name:'yt-dlp'|'ffmpeg'|'ffprobe'){const exe=process.platform==='win32'?`${name}.exe`:name;const bundled=path.join(this.base(),exe);return fs.existsSync(bundled)?bundled:exe}}
